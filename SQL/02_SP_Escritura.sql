@@ -144,6 +144,26 @@ BEGIN
 END
 GO
 
+-- Las llaves foráneas de VIAJE y MANTENIMIENTO protegen el historial.
+CREATE OR ALTER PROCEDURE dbo.sp_EliminarVehiculo
+    @Matricula VARCHAR(15)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        DELETE FROM dbo.VEHICULO WHERE Matricula = @Matricula;
+
+        IF @@ROWCOUNT = 0
+            THROW 50009, N'No se encontró el vehículo.', 1;
+    END TRY
+    BEGIN CATCH
+        IF ERROR_NUMBER() = 547
+            THROW 50010, N'El vehículo tiene viajes o mantenimientos registrados.', 1;
+        THROW;
+    END CATCH
+END
+GO
+
 -- Pruebas (las que dicen "debe fallar" deben dar error):
 -- DECLARE @id INT;
 -- EXEC dbo.sp_RegistrarViaje 'ABC-101','8-000-0001','2026-11-01','Panama','Colon',78500,78600,10.5,@id OUTPUT;

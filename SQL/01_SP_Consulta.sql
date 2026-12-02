@@ -1,5 +1,5 @@
 -- PERSONA 3 - Procedimientos almacenados de CONSULTA
--- Ejecutar DESPUÉS de crear la base GestionFlota (script del Grupo 1).
+-- Ejecutar después de crear la base con 00_GestionFlota.sql.
 USE GestionFlota;
 GO
 
@@ -130,6 +130,19 @@ END
 GO
 
 
+-- Recupera un solo viaje por la llave primaria de VIAJE.
+CREATE OR ALTER PROCEDURE dbo.sp_BuscarViajePorId
+    @COD_Viaje INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT COD_Viaje, Matricula, Cedula, Fecha, Origen, Destino,
+           Km_inicial, Km_final, Litros_consumidos
+    FROM dbo.VIAJE
+    WHERE COD_Viaje = @COD_Viaje;
+END
+GO
+
 -- Pruebas rápidas (seleccionar y ejecutar con F5):
 -- EXEC dbo.sp_ListarVehiculos;
 -- EXEC dbo.sp_ListarConductores;
@@ -139,3 +152,4 @@ GO
 -- EXEC dbo.sp_VehiculosEnTaller;
 -- EXEC dbo.sp_ConsumoPorVehiculo @Matricula = 'ABC-101';
 -- EXEC dbo.sp_HistorialViajesConductor @Cedula = '8-000-0001';
+-- EXEC dbo.sp_BuscarViajePorId @COD_Viaje = 1;
