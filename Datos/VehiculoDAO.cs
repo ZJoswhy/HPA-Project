@@ -27,6 +27,10 @@ public static class VehiculoDAO
 
     public static void CambiarEstado(string matricula, string estado) =>
         DataHelper.Ejecutar("dbo.sp_ActualizarEstadoVehiculo",
-            new SqlParameter("@Matricula", matricula),
-            new SqlParameter("@Estado", estado));
+            new SqlParameter("@Matricula", SqlDbType.VarChar, 15) { Value = matricula },
+            new SqlParameter("@Estado", SqlDbType.VarChar, 20) { Value = estado });
+
+    public static void Eliminar(string matricula) =>
+        DataHelper.Ejecutar("dbo.sp_EliminarVehiculo",
+            new SqlParameter("@Matricula", SqlDbType.VarChar, 15) { Value = matricula });
 }
